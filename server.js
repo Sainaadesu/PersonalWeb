@@ -39,8 +39,8 @@ app.get('/', (req, res) => {
 const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
-        user: 'sotgonbaatar93@gmail.com', // Таны Gmail хаяг
-        pass: 'rihnduutwutjboom',         // Gmail App Password
+        user: '', // Таны Gmail хаяг
+        pass: '',         // Gmail App Password
     }
 });
 
