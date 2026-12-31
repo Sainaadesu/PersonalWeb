@@ -25,12 +25,13 @@ async function getWeather() {
     let devil = document.querySelector(".devil");
     let text = document.querySelector(".devil_say");
     let devil_face = document.querySelector(".devil_face");
-    button_count++;
-    
+    const city = document.getElementById("city").value.trim();
     if (!city) {
         alert("Хотын нэрээ оруулна уу.");
         return;
     }
+    button_count++;
+    
     switch (button_count) {
         case 1:
             move_button.style.position = "absolute";
@@ -109,26 +110,18 @@ async function getWeather() {
             if( angel_button_count != 1){
                 text.textContent = "Заа болиоч дээ ийм аймаар ч байх шиг.";
             }
-            const city = document.getElementById('city').value;
-            const API_KEY = "3b9c68fcd2427545a02bc9c44922af50"; // Таны OpenWeatherMap API түлхүүр
-
-            const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric&lang=mn`;
 
             try {
-                const response = await fetch(url);
-                if (!response.ok) {
-                    throw new Error("Мэдээлэл олдсонгүй. Хотын нэрээ шалгана уу.");
-                }
-
-                const data = await response.json();
+                const data = await fetchCurrentWeather(city);
                 console.log(data);
                 currentWeatherData = data;
 
                 document.getElementById('weatherInfo').innerHTML = `
-                    <h2>Хот: ${data.name}</h2>
+                    <h2>Хот: ${escapeWeatherText(data.name)}</h2>
                     <p>Температур: ${data.main.temp}°C</p>
                     <p>Үзэгдэх тэнгэр: ${data.weather[0].description}</p>
                     <p>Салхины хурд: ${data.wind.speed} м/с</p>
+                    <p><small>Эх сурвалж: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (загварын тооцоолол); байршил: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a></small></p>
 
                     <div class="mail_get">
                         <label for="email">Gmail хаяг:</label>
@@ -137,7 +130,7 @@ async function getWeather() {
                     </div>
                 `;
             } catch (error) {
-                document.getElementById('weatherInfo').innerHTML = `<p style="color: red;">Алдаа: ${error.message}</p>`;
+                document.getElementById('weatherInfo').innerHTML = `<p style="color: red;">Алдаа: ${escapeWeatherText(error.message)}</p>`;
             }
     };
 }
@@ -160,7 +153,7 @@ function sendEmail() {
             body: JSON.stringify({
                 email: email,
                 subject: `Цаг агаарын мэдээлэл: ${currentWeatherData.name}`,
-                text: `Энэ өдрийн мэнд\nХот: ${currentWeatherData.name}\nТемператур: ${currentWeatherData.main.temp}°C\nТэнгэрийн таалал: ${currentWeatherData.weather[0].description}\nСалхины хурд: ${currentWeatherData.wind.speed} м/с`,
+                text: `Энэ өдрийн мэнд\nХот: ${currentWeatherData.name}\nТемператур: ${currentWeatherData.main.temp}°C\nТэнгэрийн таалал: ${currentWeatherData.weather[0].description}\nСалхины хурд: ${currentWeatherData.wind.speed} м/с\nЭх сурвалж: https://open-meteo.com/ (загварын тооцоолол); байршил: https://www.geonames.org/`,
             }),
         })
             .then(response => {
