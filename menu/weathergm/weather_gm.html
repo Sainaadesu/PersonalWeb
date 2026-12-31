@@ -13,6 +13,7 @@
 
     <!-- JavaScript зам -->
     <script src="weather_header_gm.js"></script> <!-- header javascript-->
+    <script src="../../weather-api.js"></script>
     <script src="weather_main_gm.js"></script> <!-- main javascript-->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-75P1EF0DCT"></script>
     <script>
@@ -44,7 +45,7 @@
         <div class="weather_label">
             <div class="search">
                 <label for="city">Хотын нэр:</label>
-                <input ty class="search_bar" pe="text" id="city" placeholder="Жишээ: Ulaanbaatar">
+                <input class="search_bar" type="text" id="city" placeholder="Жишээ: Ulaanbaatar">
                 <button class="button" onclick="getWeather()">Мэдээлэл авах</button>
                 <div class="devil">
                     <div class="devi_container">
